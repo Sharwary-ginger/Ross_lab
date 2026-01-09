@@ -1,0 +1,8 @@
+mamba create -n singer-snakemake-env -c conda-forge python=3.11 snakemake mamba
+conda activate singer-snakemake-env
+mamba env update -n singer-snakemake-env -f environment.yaml
+srun --time=24:00:00 --mem=60GB --cpus-per-task=20 \
+  --account=jrigrp --partition=high \
+  --pty /bin/bash
+snakemake --cores 20 --configfile=config/example_config.yaml #running singer using config file
+
